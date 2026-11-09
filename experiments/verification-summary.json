@@ -1,0 +1,32 @@
+{
+  "seed": 4202026,
+  "count": {
+    "discretePairs": 28800,
+    "geometry": 1000,
+    "veGraphs": 0,
+    "continuousBounds": 500,
+    "retractableSubpaths": 0,
+    "degenerate": 9
+  },
+  "graphChecks": 500,
+  "subpaths": 6654,
+  "lexPaths": 600,
+  "referenceComparison": {
+    "cases": 500,
+    "versions": {
+      "python": "3.12.14",
+      "numpy": "1.26.4",
+      "scipy": "1.12.0",
+      "numba": "0.59.1"
+    },
+    "max": {
+      "discrete": 1.7763568394002505e-15,
+      "retractable": 1.7763568394002505e-15,
+      "ve": 1.7763568394002505e-15
+    },
+    "mismatch": []
+  },
+  "unsupportedInputCasesRejected": 21,
+  "degenerateAlgorithmRuns": 27,
+  "continuousOracle": "independent floating-point boundary-interval reachability, 48 bisection steps; tolerance1e-9 at endpoints, not exact arithmetic"
+}
