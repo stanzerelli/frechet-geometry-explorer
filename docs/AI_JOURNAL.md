@@ -55,3 +55,9 @@ Before submitting or defending the project, Tibo should:
 - Review the license and the embedded source before deliberate public publication. No public release or course-forum posting is part of this implementation session.
 
 No peer feedback, independent student review, oral defence, public deployment or later work is claimed in this journal.
+
+## Integration and delivery completion record
+
+The integration owner executed pointer dragging, keyboard changes, undo, vertex insertion/deletion, move-convention switching, playback/stepping, midpoint refinement, closed alignment, morph display, JSON import rejection, source/JSON downloads and browser experiments. Responsive testing identified and corrected a 390px report overflow. A clean source extraction reproduced the generated HTML byte-for-byte. The screenshot is an actual application capture. Detailed observed values and verification limits are in `docs/DELIVERY.md`.
+
+The GitHub CLI authenticated as `stanzerelli` with approved network access, created the explicitly authorized new **private** repository, verified `isPrivate:true`, and pushed the project to its own `main` branch. No public deployment was performed. Final delivery checks verify the last pushed commit and working-tree state; the final chat response records that outcome.

@@ -3,6 +3,7 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {resolve,dirname,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const modules=new Map();
 async function bundle(path){
@@ -33,5 +34,7 @@ const template=await readFile(join(root,'src/index.template.html'),'utf8');
 const html=template.replace('/*__STYLES__*/',await readFile(join(root,'src/styles.css'),'utf8')).replace('/*__REPORT__*/',await readFile(join(root,'src/report.html'),'utf8')).replace('/*__SCRIPT__*/',script.replace(/<\/script/gi,'<\\/script'));
 if(/(?:src|href)=["'](?:https?:)?\/\//i.test(html.replace(/<a\b[^>]*>/g,'')))throw new Error('Remote runtime asset detected.');
 await writeFile(join(root,'dist/index.html'),html);
+const sha256=data=>createHash('sha256').update(data).digest('hex');
+await writeFile(join(root,'dist/manifest.json'),JSON.stringify({format:'frechet-geometry-explorer/v1',files:[{path:'index.html',bytes:Buffer.byteLength(html),sha256:sha256(html)},{path:'frechet-geometry-explorer-source.zip',bytes:Buffer.from(sourceZip,'base64').length,sha256:sha256(Buffer.from(sourceZip,'base64'))}]},null,2)+'\n');
 console.log(`Built dist/index.html (${Buffer.byteLength(html).toLocaleString()} bytes), ${modules.size} original modules; all assets inline.`);
 console.log('Created dist/frechet-geometry-explorer-source.zip; also embedded in the standalone page.');

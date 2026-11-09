@@ -1,0 +1,15 @@
+{
+  "format": "frechet-geometry-explorer/v1",
+  "files": [
+    {
+      "path": "index.html",
+      "bytes": 381308,
+      "sha256": "b83d215d1ea377f75990f4a0e307b55d16d18a7b47ddf397043fe3d15ce501b9"
+    },
+    {
+      "path": "frechet-geometry-explorer-source.zip",
+      "bytes": 194448,
+      "sha256": "ececa03ce21cb76df8c84ab91cd32b8ffb84666a03231b56d911118b04e66a2e"
+    }
+  ]
+}
