@@ -13,6 +13,10 @@ export function projectPointSegment(p, a, b) {
   const scale = Math.max(...d.map(Math.abs));
   if (scale === 0) return {point: [...a], t: 0, distance: distance(p, a), degenerate: true};
   const direction = d.map(x => x / scale);
+  // Form the dot product before dividing by the tiny segment scale. Dividing
+  // individual offsets first can create +Infinity + -Infinity for a remote
+  // perpendicular point. With the validated coordinate bound, this sum stays
+  // finite; a final infinite ratio simply clamps to a segment endpoint.
   let numerator = 0, denominator = 0;
   for (let k = 0; k < p.length; ++k) {
     numerator += (p[k] - a[k]) * direction[k];

@@ -3,10 +3,11 @@
   "count": {
     "discretePairs": 28800,
     "geometry": 1000,
-    "veGraphs": 0,
+    "veGraphs": 500,
     "continuousBounds": 500,
-    "retractableSubpaths": 0,
-    "degenerate": 9
+    "retractableSubpaths": 6654,
+    "degenerate": 9,
+    "lexicographicPaths": 600
   },
   "graphChecks": 500,
   "subpaths": 6654,
