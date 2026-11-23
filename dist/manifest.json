@@ -1,15 +1,21 @@
 {
-  "format": "frechet-geometry-explorer/v1",
+  "format": "frechet-geometry-explorer/v2",
+  "sourceSha256": "362adbba94aa634c6c29ada4db3dbc1dbccaa2e47230ac651160193931b81a21",
   "files": [
     {
       "path": "index.html",
-      "bytes": 381308,
-      "sha256": "b83d215d1ea377f75990f4a0e307b55d16d18a7b47ddf397043fe3d15ce501b9"
+      "bytes": 753545,
+      "sha256": "4c117393f60bbf550836673d4790789f2821b0eddd61b65b2b101f929ebd52cd"
     },
     {
       "path": "frechet-geometry-explorer-source.zip",
-      "bytes": 194448,
-      "sha256": "ececa03ce21cb76df8c84ab91cd32b8ffb84666a03231b56d911118b04e66a2e"
+      "bytes": 409481,
+      "sha256": "362adbba94aa634c6c29ada4db3dbc1dbccaa2e47230ac651160193931b81a21"
+    },
+    {
+      "path": "frechet-geometry-explorer-final-submission.zip",
+      "bytes": 878796,
+      "sha256": "9e5cc7956d990a4505ac321e171419f105b31da539480a374dfde360de14cb21"
     }
   ]
 }

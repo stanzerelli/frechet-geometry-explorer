@@ -97,13 +97,13 @@ export function buildVEGraph(P, Q) {
   for (let i = 0; i < n - 1; ++i) for (let j = 0; j < m; ++j) {
     if (i === 0 && j === 0) {horizontal[i][j] = start; continue;}
     if (i === n - 2 && j === m - 1) {horizontal[i][j] = target; continue;}
-    const p = projectPointSegment(Q[j], P[i], P[i + 1]);
+    const p = projectPointSegment(Q[j], P[i], P[i + 1], i);
     horizontal[i][j] = add({u: i + p.t, v: j, weight: p.distance, kind: 'horizontal', i, j, t: p.t, degenerate: p.degenerate});
   }
   for (let i = 0; i < n; ++i) for (let j = 0; j < m - 1; ++j) {
     if (i === 0 && j === 0) {vertical[i][j] = start; continue;}
     if (i === n - 1 && j === m - 2) {vertical[i][j] = target; continue;}
-    const p = projectPointSegment(P[i], Q[j], Q[j + 1]);
+    const p = projectPointSegment(P[i], Q[j], Q[j + 1], j);
     vertical[i][j] = add({u: i, v: j + p.t, weight: p.distance, kind: 'vertical', i, j, t: p.t, degenerate: p.degenerate});
   }
   for (let i = 0; i < n - 1; ++i) for (let j = 0; j < m - 1; ++j) {
@@ -143,6 +143,6 @@ export function monotonizeMatching(P, Q, result) {
     monotone: true, backtracking: pathBacktracking(split),
     originalPath: result.path, widthGap: lowerBound === undefined ? undefined : Math.max(0, width - lowerBound),
     // Equality is evidence in floating point; no exact arithmetic certificate.
-    boundsAgree: lowerBound !== undefined && Math.abs(width - lowerBound) <= 1e-9 * Math.max(1, width, lowerBound),
+    boundsAgree: lowerBound !== undefined && Math.abs(width - lowerBound) <= 1e-9 * Math.max(width, lowerBound),
   };
 }

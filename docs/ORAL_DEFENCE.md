@@ -8,7 +8,7 @@ This is an AI-generated preparation aid, not evidence of the student's understan
 2. Open uneven sampling. State why a discrete number can be positive even for the same geometric curve; then show the actual projected VE portals.
 3. Compare ordinary DP and retractable matching with the same move convention. Their global optimum agrees; their parent rules and local bottleneck behaviour differ.
 4. Open the non-monotone example. Follow the reconstructed path in both views and identify the coordinate that decreases.
-5. Enable monotonization. Explain lower bound L, upper bound U, and why U is a valid continuous traversal width.
+5. Point to the already displayed dashed violet repair and upper-bound metric; enable Show interpolation to morph along that repaired path. Explain why its width U is a continuous upper bound while raw VE gives L.
 6. Refine once. Explain why the curve is unchanged while the VE constraints change. State that midpoint refinement is not an exact algebraic continuous solver.
 
 ## One example to derive by hand
@@ -60,5 +60,14 @@ The numeric graph values were checked by the verification agent. The continuous 
 - Which example most clearly exposes the distinction you initially misunderstood?
 - Can you trace four portal transitions by hand and explain the endpoint overrides?
 - What did you independently reproduce from the validation record?
-- Which limitations will you present on the course forum on 11 November?
-- What peer feedback should guide the final submission on 25 November?
+- Which limitations and verified results will you present with the final submission on 25 November?
+- What peer feedback was actually received, and which changes did it cause? Record the answer only if it happened.
+
+## Final-review examples worth knowing
+
+- **A concealed interior defect:** P=((7,1),(3,7),(6,3),(0,7)), Q=((4,6),(6,2),(2,1),(1,3)). Both discrete values are √34. Excluding the endpoints, conventional DP keeps maximum √34 while the retractable path lowers it to √20. Explain why fixed endpoint heights must be excluded.
+- **Refinement need not finish exactly:** P=(0,10), Q=(0,8.7,2.4,7.9,0.2,10). The continuous answer is 4.25 by the excursion/pausing argument. After six uniform refinements the measured bracket is [4.175,4.33125]. The shipped Node experiment retains this evidence; the resulting Q exceeds the editor's vertex limit.
+- **Morphing is not topology preservation:** opposite traversals of the segment from −1 to 1 have Fréchet distance 2, but their diagonal midpoint interpolation collapses to a single point.
+- **Numerical engineering:** previously interpolation from 1e100 to 1 returned 0 at the final parameter. Explain exact endpoint preservation, and why an interior projection that disappears when represented as i+t must be rejected rather than mislabeled as a lower bound.
+
+The runtime and memory measurements are local observations of this JavaScript implementation. Cite the actual environment and do not compare those numbers with the papers' Julia, Python or C++ implementations.

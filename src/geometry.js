@@ -5,9 +5,14 @@ export function distance(a, b) {
   return Math.hypot(...a.map((x, k) => x - b[k]));
 }
 export function lerp(a, b, t) {
-  return a.map((x, k) => x + (b[k] - x) * t);
+  // Preserve supplied vertices exactly. With very different magnitudes,
+  // a + (b - a) can round away b even when t is exactly one.
+  if (t === 0) return [...a];
+  if (t === 1) return [...b];
+  // Evaluate from the nearer endpoint, avoiding cancellation near t = 1.
+  return a.map((x, k) => t <= 0.5 ? x + (b[k] - x) * t : b[k] + (x - b[k]) * (1 - t));
 }
-export function projectPointSegment(p, a, b) {
+export function projectPointSegment(p, a, b, parameterOffset = 0) {
   // Scale before the dot products to avoid squaring very large/small coordinates.
   const d = b.map((x, k) => x - a[k]);
   const scale = Math.max(...d.map(Math.abs));
@@ -17,13 +22,33 @@ export function projectPointSegment(p, a, b) {
   // individual offsets first can create +Infinity + -Infinity for a remote
   // perpendicular point. With the validated coordinate bound, this sum stays
   // finite; a final infinite ratio simply clamps to a segment endpoint.
-  let numerator = 0, denominator = 0;
+  let numerator = 0, endNumerator = 0, denominator = 0;
   for (let k = 0; k < p.length; ++k) {
     numerator += (p[k] - a[k]) * direction[k];
+    endNumerator += (p[k] - b[k]) * direction[k];
     denominator += direction[k] * direction[k];
   }
-  const t = clamp((numerator / scale) / denominator);
+  if (numerator <= 0) return {point: [...a], t: 0, distance: distance(p, a), degenerate: false};
+  if (endNumerator >= 0) return {point: [...b], t: 1, distance: distance(p, b), degenerate: false};
+  // Near b, computing 1 - a large quotient loses the small remaining motion.
+  // The dot product relative to b keeps that motion available for a check.
+  const fromStart = numerator <= -endNumerator;
+  const advance = (fromStart ? numerator : endNumerator) / denominator;
+  const local = fromStart ? advance / scale : 1 + advance / scale;
+  const projected = (fromStart ? a : b).map((x, k) => x + direction[k] * advance);
+  // Portals use index parameters i+t. A tiny interior t can disappear on
+  // addition to i, even though its geometric displacement is substantial.
+  const t = clamp((parameterOffset + local) - parameterOffset);
   const point = lerp(a, b, t);
+  const da = distance(p, a), db = distance(p, b), localScale = Math.min(da, db);
+  // Allow rounding of nearly coincident coordinates. Scale this allowance by
+  // the query, projection and NEAR endpoint, never the far endpoint: using
+  // the whole segment length would hide loss of a small meaningful feature.
+  const coordinateScale = Math.max(...p.map(Math.abs), ...projected.map(Math.abs), ...(da <= db ? a : b).map(Math.abs));
+  const roundoff = 64 * Number.EPSILON * coordinateScale;
+  if (distance(point, projected) > Math.max(32 * Number.MIN_VALUE, roundoff + 1e-8 * localScale)) {
+    throw new RangeError('Numerical conditioning: an interior segment projection cannot be represented accurately by a binary64 index parameter. Simplify or resample the problematic segment, or reduce the relative coordinate range. Changing units alone may not help.');
+  }
   return {point, t, distance: distance(p, point), degenerate: false};
 }
 /** Index parameter, NOT arclength: integer u denotes vertex u. */
@@ -42,7 +67,7 @@ export function validateCurves(P, Q, maxPairs = 40000) {
     throw new RangeError('Points must have between 1 and 16 coordinates.');
   }
   for (const curve of [P, Q]) for (const p of curve) {
-    if (!Array.isArray(p) || p.length !== dimension || p.some(x => !Number.isFinite(x) || Math.abs(x) > 1e100)) {
+    if (!Array.isArray(p) || p.length !== dimension || Array.from(p).some(x => !Number.isFinite(x) || Math.abs(x) > 1e100)) {
       throw new TypeError('All points must have the same dimension and finite coordinates of magnitude ≤ 1e100.');
     }
   }
@@ -66,7 +91,9 @@ export function splitPathAtGrid(path) {
     times.sort((a, b) => a - b);
     let previous = -1;
     for (const t of times) {
-      if (Math.abs(t - previous) <= 1e-14) continue;
+      // Nearby crossings may bracket a genuine extremum; never merge them
+      // merely by tolerance (which could also discard the final endpoint).
+      if (t === previous) continue;
       previous = t;
       out.push(t === 1 ? {u: b.u, v: b.v} : {u: a.u + t * (b.u - a.u), v: a.v + t * (b.v - a.v)});
     }

@@ -1,0 +1,417 @@
+{
+  "reviewDate": "2026-11-23",
+  "codeHashes": {
+    "src/curves.js": "e9ca86235e5f4fd617f16bc708c36ba6a5dc7dd99eb2000706043fe3bf745cd4",
+    "src/examples.js": "814c77ff9dd4cb9d31f82d82d560b538afcc00e7271b10c9a533274d7fd844a7",
+    "src/extensions.js": "a87d973cf95d7fac7858e7e63169fa3101e4971d390bd961fc93149be7cdbf61",
+    "src/frechet.js": "a6f9b34a68254851910f77896948e4071620d698b6c640d8388c7402e5dffd20",
+    "src/geometry.js": "229ac07ff3f95208ae34a0dd159e0eb56dfe4dd8e20201e5979f85017cd7dc9c",
+    "src/graph.js": "384ead6f9e55167ffe13629f9e3f714e6adc2d0cd7766669627c60a9fbfa4f3e",
+    "src/render.js": "eadab26d18459c96a25ebd61b14c75b2bb2a8b65e67e058ee087afbbeed33ebe",
+    "src/styles.css": "e40b183a5f64772f6f571db17fad1f117366c832d8b14accadb340f0d82903c6",
+    "src/ui.js": "023cd20fa3054f5156aeacc4b2e68eddb2db497a5e0ada71e32e1ee0ff38142d"
+  },
+  "results": [
+    {
+      "engine": "firefox",
+      "version": "153.0",
+      "mode": "file:// with browser context offline",
+      "checks": [
+        "file:// load with browser offline; initial VE computation; no remote runtime requests",
+        "all algorithm switches and both discrete movement conventions",
+        "analytic backtracking 0/40, refinement20/20, morph, playback and stepping",
+        "pointer drag, keyboard edit, undo, vertex insertion/deletion and restore",
+        "visible graph hover/click and keyboard-accessible event inspection",
+        "closed preset completes exact finite50-candidate search with expected winner",
+        "singleton closed loops, invalid import preserves data, tiny values, endpoint regression and conditioning rejection",
+        "max3200-candidate completion; cancel; geometry-change cancellation prevents stale write",
+        "160-vertex limit, hidden large overlay, retained event inspector and161-vertex rejection",
+        "curveJSON/sourceZIP/offlineHTML downloads; downloadedHTML reopens without network",
+        "12 live browser benchmark configurations and result download",
+        "integrated report,8 bibliography entries; no document overflow at1440/768/390/320px"
+      ],
+      "passed": 12,
+      "pageErrors": [],
+      "remoteRequests": [],
+      "cancel": {
+        "progress": 128,
+        "unchanged": true,
+        "status": "Alignment cancelled. The curves were not changed."
+      },
+      "responsiveWidths": [
+        {
+          "viewport": 1440,
+          "document": 1440
+        },
+        {
+          "viewport": 768,
+          "document": 768
+        },
+        {
+          "viewport": 390,
+          "document": 390
+        },
+        {
+          "viewport": 320,
+          "document": 320
+        }
+      ],
+      "downloads": [
+        {
+          "kind": "curves",
+          "name": "frechet-curves.json",
+          "bytes": 1521
+        },
+        {
+          "kind": "source",
+          "name": "frechet-geometry-explorer-source.zip",
+          "bytes": 407356
+        },
+        {
+          "kind": "html",
+          "name": "frechet-geometry-explorer.html",
+          "bytes": 750829
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.37",
+      "mode": "file:// with browser context offline",
+      "checks": [
+        "file:// load with browser offline; initial VE computation; no remote runtime requests",
+        "all algorithm switches and both discrete movement conventions",
+        "analytic backtracking 0/40, refinement20/20, morph, playback and stepping",
+        "pointer drag, keyboard edit, undo, vertex insertion/deletion and restore",
+        "visible graph hover/click and keyboard-accessible event inspection",
+        "closed preset completes exact finite50-candidate search with expected winner",
+        "singleton closed loops, invalid import preserves data, tiny values, endpoint regression and conditioning rejection",
+        "max3200-candidate completion; cancel; geometry-change cancellation prevents stale write",
+        "160-vertex limit, hidden large overlay, retained event inspector and161-vertex rejection",
+        "curveJSON/sourceZIP/offlineHTML downloads; downloadedHTML reopens without network",
+        "12 live browser benchmark configurations and result download",
+        "integrated report,8 bibliography entries; no document overflow at1440/768/390/320px"
+      ],
+      "passed": 12,
+      "pageErrors": [],
+      "remoteRequests": [],
+      "cancel": {
+        "progress": 64,
+        "unchanged": true,
+        "status": "Alignment cancelled. The curves were not changed."
+      },
+      "responsiveWidths": [
+        {
+          "viewport": 1440,
+          "document": 1440
+        },
+        {
+          "viewport": 768,
+          "document": 768
+        },
+        {
+          "viewport": 390,
+          "document": 390
+        },
+        {
+          "viewport": 320,
+          "document": 320
+        }
+      ],
+      "downloads": [
+        {
+          "kind": "curves",
+          "name": "frechet-curves.json",
+          "bytes": 1521
+        },
+        {
+          "kind": "source",
+          "name": "frechet-geometry-explorer-source.zip",
+          "bytes": 407356
+        },
+        {
+          "kind": "html",
+          "name": "frechet-geometry-explorer.html",
+          "bytes": 750829
+        }
+      ]
+    }
+  ],
+  "focusedPostFixRegression": {
+    "recordedAtUtc": "2026-11-23T21:01:05Z",
+    "scope": "Focused post-fix drag-start cancellation and new refinement table at 320px; not a full-suite rerun.",
+    "artifactSha256": "73407d928b3240903fd836b1feb36f35672357134192b4a75d151cbdc432717a",
+    "sourceHashes": {
+      "src/ui.js": "023cd20fa3054f5156aeacc4b2e68eddb2db497a5e0ada71e32e1ee0ff38142d",
+      "src/report.html": "2961ba48ce1d66360e4a8e7eea4921e90823f443f373dbdcd44c36aac47b2ac4",
+      "src/styles.css": "bf715e81f29d9b5414d0c3cf99e2755b5cc29527ab0efb3c122723ea93c9ba9c"
+    },
+    "results": [
+      {
+        "engine": "chromium",
+        "version": "141.0.7390.37",
+        "mode": "file://; browser context offline",
+        "dragStartCancellation": {
+          "totalCandidates": 3200,
+          "cancelledAtPointerdown": true,
+          "heldWithoutMotionMs": 700,
+          "noStaleWriteWhileHeld": true,
+          "onlyDraggedVertexChanged": true,
+          "undoRestoresCurve": true,
+          "status": "Alignment cancelled while editing a curve."
+        },
+        "report320px": {
+          "documentWidth": 320,
+          "viewport": 320,
+          "tableWidth": 284,
+          "tableLeft": 18,
+          "tableRight": 302,
+          "rowCount": 4,
+          "headings": [
+            "Refinement example",
+            "Level",
+            "VE lower / repaired upper",
+            "Graph nodes"
+          ],
+          "cells": [
+            {
+              "text": "Refinement example",
+              "clientWidth": 99,
+              "scrollWidth": 99
+            },
+            {
+              "text": "Level",
+              "clientWidth": 37,
+              "scrollWidth": 37
+            },
+            {
+              "text": "VE lower / repaired upper",
+              "clientWidth": 94,
+              "scrollWidth": 94
+            },
+            {
+              "text": "Graph nodes",
+              "clientWidth": 54,
+              "scrollWidth": 54
+            },
+            {
+              "text": "Seeded planar zigzag",
+              "clientWidth": 99,
+              "scrollWidth": 99
+            },
+            {
+              "text": "0",
+              "clientWidth": 37,
+              "scrollWidth": 37
+            },
+            {
+              "text": "2.932984 / 4.534404",
+              "clientWidth": 94,
+              "scrollWidth": 94
+            },
+            {
+              "text": "69",
+              "clientWidth": 54,
+              "scrollWidth": 54
+            },
+            {
+              "text": "Same zigzag",
+              "clientWidth": 99,
+              "scrollWidth": 99
+            },
+            {
+              "text": "4",
+              "clientWidth": 37,
+              "scrollWidth": 37
+            },
+            {
+              "text": "2.932984 / 2.932984",
+              "clientWidth": 94,
+              "scrollWidth": 94
+            },
+            {
+              "text": "15,534",
+              "clientWidth": 54,
+              "scrollWidth": 54
+            },
+            {
+              "text": "Off-grid collinear reversal",
+              "clientWidth": 99,
+              "scrollWidth": 99
+            },
+            {
+              "text": "0",
+              "clientWidth": 37,
+              "scrollWidth": 37
+            },
+            {
+              "text": "0 / 8.5",
+              "clientWidth": 94,
+              "scrollWidth": 94
+            },
+            {
+              "text": "14",
+              "clientWidth": 54,
+              "scrollWidth": 54
+            },
+            {
+              "text": "Same reversal",
+              "clientWidth": 99,
+              "scrollWidth": 99
+            },
+            {
+              "text": "6",
+              "clientWidth": 37,
+              "scrollWidth": 37
+            },
+            {
+              "text": "4.175 / 4.33125",
+              "clientWidth": 94,
+              "scrollWidth": 94
+            },
+            {
+              "text": "41,342",
+              "clientWidth": 54,
+              "scrollWidth": 54
+            }
+          ]
+        },
+        "pageErrors": [],
+        "remoteRuntimeRequests": []
+      },
+      {
+        "engine": "firefox",
+        "version": "153.0",
+        "mode": "file://; browser context offline",
+        "dragStartCancellation": {
+          "totalCandidates": 3200,
+          "cancelledAtPointerdown": true,
+          "heldWithoutMotionMs": 700,
+          "noStaleWriteWhileHeld": true,
+          "onlyDraggedVertexChanged": true,
+          "undoRestoresCurve": true,
+          "status": "Alignment cancelled while editing a curve."
+        },
+        "report320px": {
+          "documentWidth": 320,
+          "viewport": 320,
+          "tableWidth": 284,
+          "tableLeft": 18,
+          "tableRight": 302,
+          "rowCount": 4,
+          "headings": [
+            "Refinement example",
+            "Level",
+            "VE lower / repaired upper",
+            "Graph nodes"
+          ],
+          "cells": [
+            {
+              "text": "Refinement example",
+              "clientWidth": 98,
+              "scrollWidth": 98
+            },
+            {
+              "text": "Level",
+              "clientWidth": 38,
+              "scrollWidth": 38
+            },
+            {
+              "text": "VE lower / repaired upper",
+              "clientWidth": 94,
+              "scrollWidth": 94
+            },
+            {
+              "text": "Graph nodes",
+              "clientWidth": 54,
+              "scrollWidth": 54
+            },
+            {
+              "text": "Seeded planar zigzag",
+              "clientWidth": 98,
+              "scrollWidth": 98
+            },
+            {
+              "text": "0",
+              "clientWidth": 38,
+              "scrollWidth": 38
+            },
+            {
+              "text": "2.932984 / 4.534404",
+              "clientWidth": 94,
+              "scrollWidth": 94
+            },
+            {
+              "text": "69",
+              "clientWidth": 54,
+              "scrollWidth": 54
+            },
+            {
+              "text": "Same zigzag",
+              "clientWidth": 98,
+              "scrollWidth": 98
+            },
+            {
+              "text": "4",
+              "clientWidth": 38,
+              "scrollWidth": 38
+            },
+            {
+              "text": "2.932984 / 2.932984",
+              "clientWidth": 94,
+              "scrollWidth": 94
+            },
+            {
+              "text": "15,534",
+              "clientWidth": 54,
+              "scrollWidth": 54
+            },
+            {
+              "text": "Off-grid collinear reversal",
+              "clientWidth": 98,
+              "scrollWidth": 98
+            },
+            {
+              "text": "0",
+              "clientWidth": 38,
+              "scrollWidth": 38
+            },
+            {
+              "text": "0 / 8.5",
+              "clientWidth": 94,
+              "scrollWidth": 94
+            },
+            {
+              "text": "14",
+              "clientWidth": 54,
+              "scrollWidth": 54
+            },
+            {
+              "text": "Same reversal",
+              "clientWidth": 98,
+              "scrollWidth": 98
+            },
+            {
+              "text": "6",
+              "clientWidth": 38,
+              "scrollWidth": 38
+            },
+            {
+              "text": "4.175 / 4.33125",
+              "clientWidth": 94,
+              "scrollWidth": 94
+            },
+            {
+              "text": "41,342",
+              "clientWidth": 54,
+              "scrollWidth": 54
+            }
+          ]
+        },
+        "pageErrors": [],
+        "remoteRuntimeRequests": []
+      }
+    ]
+  },
+  "evidenceScope": "Full interaction groups on the final JavaScript/CSS hashes above. The additional focused regression preserves its own earlier artifact/source hashes. Documentation and the embedded source archive were finalized afterwards; final extracted-package checks are documented in DELIVERY.md."
+}

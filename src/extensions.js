@@ -1,24 +1,69 @@
 import { pointAt, distance, validateCurves } from './geometry.js';
 import { closeCurve, rotateClosedCurve } from './curves.js';
-import { discreteFrechet } from './frechet.js';
 
 // An exact finite search for this stated discrete, vertex-restricted objective.
 // It does NOT optimize continuous seam locations or rigid transformations.
-export function alignClosedVertices(P,Q,options={}) {
+// Pair distances and one DP row are reused: discarded candidates need no graph.
+function closedAlignmentSearch(P,Q,{allowDiagonal=true}={}) {
   validateCurves(P,Q);
   const A=closeCurve(P), B=closeCurve(Q);
   if(A.length===1)A.push([...A[0]]);
   if(B.length===1)B.push([...B[0]]);
-  if (A.length>41 || B.length>41) throw new RangeError('Closed alignment is limited to 40 distinct vertices per curve.');
-  let best=null, evaluated=0;
-  for(let pShift=0;pShift<A.length-1;pShift++) {
-    const p=rotateClosedCurve(A,pShift,false);
-    for(const reversed of [false,true]) for(let qShift=0;qShift<B.length-1;qShift++) {
-      const q=rotateClosedCurve(B,qShift,reversed), result=discreteFrechet(p,q,options); evaluated++;
-      if(!best || result.distance<best.distance) best={P:p,Q:q,distance:result.distance,pShift,qShift,reversed,evaluated};
+  const n=A.length-1,m=B.length-1;
+  if(n>40||m>40)throw new RangeError('Closed alignment is limited to 40 vertices per curve, excluding one repeated closing endpoint.');
+  const weights=new Float64Array(n*m),row=new Float64Array(m+1);
+  for(let i=0;i<n;i++)for(let j=0;j<m;j++)weights[i*m+j]=distance(A[i],B[j]);
+  let best=null,evaluated=0;
+  const total=2*n*m;
+  return {
+    get progress(){return {evaluated,total,bestDistance:best?.distance};},
+    next(){
+      if(evaluated===total)return false;
+      const pShift=Math.floor(evaluated/(2*m)),qShift=evaluated%m,reversed=Math.floor(evaluated/m)%2===1;
+      row.fill(Infinity);
+      for(let i=0;i<=n;i++) {
+        let diagonal=Infinity;
+        for(let j=0;j<=m;j++) {
+          const above=row[j],qIndex=((qShift+(reversed?-j:j))%m+m)%m;
+          const weight=weights[((pShift+i)%n)*m+qIndex];
+          row[j]=i===0&&j===0?weight:Math.max(weight,Math.min(above,j?row[j-1]:Infinity,allowDiagonal?diagonal:Infinity));
+          diagonal=above;
+        }
+      }
+      const width=row[m];evaluated++;
+      // Preserve the original enumeration and strict first-best tie rule.
+      if(!best||width<best.distance)best={distance:width,pShift,qShift,reversed};
+      return true;
+    },
+    result(){return {...best,P:rotateClosedCurve(A,best.pShift,false),Q:rotateClosedCurve(B,best.qShift,best.reversed),evaluated};},
+  };
+}
+export function alignClosedVertices(P,Q,options={}) {
+  const search=closedAlignmentSearch(P,Q,options);
+  while(search.next()){}
+  return search.result();
+}
+/** Same finite objective, yielding to the browser between bounded work slices. */
+export function alignClosedVerticesAsync(P,Q,options={}) {
+  const {signal,onProgress}=options;
+  // Snapshot input and validate before the first asynchronous slice.
+  const search=closedAlignmentSearch(P,Q,options);
+  return new Promise((resolve,reject)=>{
+    const abort=()=>{const error=new Error('Closed alignment cancelled.');error.name='AbortError';reject(error);};
+    function chunk(){
+      if(signal?.aborted)return abort();
+      try {
+        const start=performance.now();let count=0;
+        // Each candidate has at most 41² DP cells; a slice also has a hard cap.
+        do {if(!search.next()){resolve(search.result());return;}count++;}
+        while(count<32&&performance.now()-start<8);
+        onProgress?.(search.progress);
+        setTimeout(chunk,0);
+      }catch(error){reject(error);}
     }
-  }
-  return {...best,evaluated};
+    onProgress?.(search.progress);
+    setTimeout(chunk,0);
+  });
 }
 
 export function configurationAt(path,t) {

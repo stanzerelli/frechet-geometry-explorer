@@ -1,9 +1,9 @@
 {
   "name": "frechet-geometry-explorer",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "An offline computational geometry laboratory for discrete and vertex-edge Fréchet matchings.",
-  "scripts": {"build": "node scripts/build.mjs", "experiments": "node experiments/run.js"},
+  "scripts": {"build": "node scripts/build.mjs", "experiments": "node --expose-gc experiments/run.js", "verify": "node experiments/verify.mjs"},
   "engines": {"node": ">=20"}
 }

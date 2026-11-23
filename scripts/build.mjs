@@ -26,15 +26,23 @@ function emit(entry){if(emitted.has(entry.id))return;for(const m of entry.code.m
 for(const e of modules.values())emit(e);
 const results=JSON.parse(await readFile(join(root,'experiments/results.json'),'utf8'));
 await mkdir(join(root,'dist'),{recursive:true});
-// Archive only original project source and records. The build regenerates dist.
-execFileSync('python3',['-c',`import pathlib,zipfile\nr=pathlib.Path(${JSON.stringify(root)})\ndef add(z,p,name):\n info=zipfile.ZipInfo(name,(1980,1,1,0,0,0)); info.compress_type=zipfile.ZIP_DEFLATED; info.external_attr=0o100644<<16; z.writestr(info,p.read_bytes())\nwith zipfile.ZipFile(r/'dist/frechet-geometry-explorer-source.zip','w',zipfile.ZIP_DEFLATED) as z:\n for base in ['src','scripts','docs','experiments']:\n  for p in sorted((r/base).rglob('*')):\n   if p.is_file() and p.name!='.DS_Store': add(z,p,'frechet-geometry-explorer/'+str(p.relative_to(r)))\n for name in ['README.md','package.json','.gitignore','bibliography.bib','LICENSE']:\n  p=r/name\n  if p.exists(): add(z,p,'frechet-geometry-explorer/'+name)\n`]);
+// The source archive is embedded for offline download. It excludes all dist files.
+execFileSync('python3',[join(root,'scripts/package.py'),'source'],{stdio:'inherit'});
 const sourceZip=(await readFile(join(root,'dist/frechet-geometry-explorer-source.zip'))).toString('base64');
-script=`window.FRECHET_EXPERIMENTS=${JSON.stringify(results)};\nwindow.FRECHET_SOURCE_ZIP=${JSON.stringify(sourceZip)};\n`+script;
+const sha256=data=>createHash('sha256').update(data).digest('hex');
+const sourceSha256=sha256(Buffer.from(sourceZip,'base64'));
+script=`window.FRECHET_SOURCE_SHA256=${JSON.stringify(sourceSha256)};\nwindow.FRECHET_EXPERIMENTS=${JSON.stringify(results)};\nwindow.FRECHET_SOURCE_ZIP=${JSON.stringify(sourceZip)};\n`+script;
 const template=await readFile(join(root,'src/index.template.html'),'utf8');
-const html=template.replace('/*__STYLES__*/',await readFile(join(root,'src/styles.css'),'utf8')).replace('/*__REPORT__*/',await readFile(join(root,'src/report.html'),'utf8')).replace('/*__SCRIPT__*/',script.replace(/<\/script/gi,'<\\/script'));
+const html=template.replace('/*__STYLES__*/',await readFile(join(root,'src/styles.css'),'utf8')).replace('/*__REPORT__*/',await readFile(join(root,'src/report.html'),'utf8')).replace('/*__SCRIPT__*/',script.replace(/<\/script/gi,'<\\/script')).replace('</head>',`<meta name="frechet-source-sha256" content="${sourceSha256}">\n</head>`);
 if(/(?:src|href)=["'](?:https?:)?\/\//i.test(html.replace(/<a\b[^>]*>/g,'')))throw new Error('Remote runtime asset detected.');
 await writeFile(join(root,'dist/index.html'),html);
-const sha256=data=>createHash('sha256').update(data).digest('hex');
-await writeFile(join(root,'dist/manifest.json'),JSON.stringify({format:'frechet-geometry-explorer/v1',files:[{path:'index.html',bytes:Buffer.byteLength(html),sha256:sha256(html)},{path:'frechet-geometry-explorer-source.zip',bytes:Buffer.from(sourceZip,'base64').length,sha256:sha256(Buffer.from(sourceZip,'base64'))}]},null,2)+'\n');
+// The submission archive adds the ready-to-open page, without nesting archives.
+execFileSync('python3',[join(root,'scripts/package.py'),'submission'],{stdio:'inherit'});
+const files=[];
+for(const path of ['index.html','frechet-geometry-explorer-source.zip','frechet-geometry-explorer-final-submission.zip']) {
+  const bytes=await readFile(join(root,'dist',path));
+  files.push({path,bytes:bytes.length,sha256:sha256(bytes)});
+}
+await writeFile(join(root,'dist/manifest.json'),JSON.stringify({format:'frechet-geometry-explorer/v2',sourceSha256,files},null,2)+'\n');
 console.log(`Built dist/index.html (${Buffer.byteLength(html).toLocaleString()} bytes), ${modules.size} original modules; all assets inline.`);
-console.log('Created dist/frechet-geometry-explorer-source.zip; also embedded in the standalone page.');
+console.log('The final submission ZIP contains a ready-to-open index.html and all development sources.');

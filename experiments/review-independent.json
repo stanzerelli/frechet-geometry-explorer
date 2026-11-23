@@ -1,0 +1,134 @@
+{
+  "review_date": "2026-11-23",
+  "reviewer": "Independent research-review agent in final project review; not student-executed verification",
+  "runtime": {
+    "node": "v24.22.3",
+    "os": "Linux",
+    "architecture": "x86_64"
+  },
+  "source_sha256": {
+    "src/graph.js": "384ead6f9e55167ffe13629f9e3f714e6adc2d0cd7766669627c60a9fbfa4f3e",
+    "experiments/continuous-oracle.mjs": "c6f1307a7aba5788ecb58bac55bec1ae6c9ec9fd2189658026f1a549c5e6d7f2",
+    "review-cut-oracle.mjs": "24b6927d8b0e2a9261c9308e7417a7d19711c9dea32395f1e5a2e94c3b61b85d",
+    "review-cut-oracle-extra.mjs": "2b013cbd97095ab2c5fd134c335d3481e20f5df6b7e04efaf522b1dd3848a1d4"
+  },
+  "scope": "Separate review of first-discovery cut search and the independent numerical continuous oracle. No production geometric routine was used to obtain the oracle analytic expected values.",
+  "abstract_dag_checks": [
+    {
+      "vertices": 5,
+      "graph_masks": 1024,
+      "reachable_graph_masks": 841,
+      "weight_assignments_per_graph": 243,
+      "weights": [
+        0,
+        1,
+        2
+      ],
+      "node_id_order": "Topological indices 0..4",
+      "graph_cases": 204363,
+      "returned_subpaths": 392202,
+      "comparisons_per_subpath": [
+        "numeric interior bottleneck",
+        "strict symbolic priority (height,node ID) interior bottleneck"
+      ],
+      "independent_reference": "Topological dynamic programming separately for every selected subpath endpoint pair, excluding those endpoints from cost. Empty interior has cost -Infinity.",
+      "failures": 0
+    },
+    {
+      "vertices": 4,
+      "graph_masks": 64,
+      "reachable_graph_masks": 47,
+      "weight_assignments_per_graph": 81,
+      "weights": [
+        0,
+        1,
+        2
+      ],
+      "node_id_permutations": 24,
+      "graph_cases": 91368,
+      "returned_subpaths": 155520,
+      "comparisons_per_subpath": [
+        "numeric interior bottleneck",
+        "strict symbolic priority (height,node ID) interior bottleneck"
+      ],
+      "independent_reference": "Same independent inner-width recurrence, retaining topological order separately from every possible graph node-ID permutation.",
+      "failures": 0
+    }
+  ],
+  "abstract_dag_totals": {
+    "graph_cases": 295731,
+    "returned_subpaths": 547722,
+    "inner_width_comparisons": 1095444,
+    "failures": 0
+  },
+  "oracle_checks": [
+    {
+      "name": "Straight segment versus arbitrary 1D polygonal curve",
+      "seed": 1275139,
+      "generator": "LCG x=(1664525*x+1013904223) mod 2^32; r=x/2^32",
+      "cases": 5000,
+      "P": "[0,L], L=1+10r",
+      "Q": "2..11 vertices in [-0.25L,1.25L)",
+      "expected": "max(|Q0|, |Qlast-L|, max(-Qi), max(Qi-L), max_{i<j}(Qi-Qj)/2)",
+      "max_absolute_error": 2.149525002437258e-11,
+      "decision_margin": "1e-7*max(1,expected)",
+      "decision_failures": 0
+    },
+    {
+      "name": "Arbitrary integer 1D curve pairs, including point curves and repeats",
+      "seed": 4121339,
+      "generator": "Same LCG, independent initial seed",
+      "cases": 5000,
+      "vertices_per_curve": "1..6",
+      "coordinate_range": "integers -3..3",
+      "expected": "Independent three-move discrete DP after refining every original segment at coordinate increments of 0.5. All continuous critical distances for these 1D integer inputs are half-integers; at those thresholds every refined cell boundary free interval has its endpoints at grid vertices, so the discrete decision agrees with continuous reachability.",
+      "max_absolute_error": 1.2000178628568392e-11,
+      "decision_margin": 1e-07,
+      "decision_failures": 0
+    }
+  ],
+  "oracle_regression": {
+    "P": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "Q": [
+      [
+        0,
+        0
+      ],
+      [
+        0.5,
+        5e-08
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "analytic_distance": 5e-08,
+    "analytic_argument": "The peak is 5e-8 above the segment, and matching equal x coordinates attains that maximum.",
+    "before_fix": {
+      "zero_radius_decision": true,
+      "bisection_estimate": 8.881784197001252e-16,
+      "cause": "Absolute unit floor in squared-distance roundoff allowance."
+    },
+    "after_fix": {
+      "zero_radius_decision": false,
+      "bisection_estimate": 5.000000058430487e-08,
+      "change": "Removed absolute unit floor from squared-distance allowance and clamped accepted interval endpoints to [0,1]."
+    },
+    "status": "Counterexample reported by independent reviewer; root implemented fix; reviewer reran both diagnostic scripts after fix."
+  },
+  "limits": [
+    "Numerical oracle checks use moderate coordinates and explicit distance margins; no exact-predicate or outward-rounding certificate is claimed.",
+    "Exhaustive graph checks cover the stated finite families, not every graph. The accompanying first-discovery contradiction argument supplies the general justification.",
+    "The temporary diagnostic scripts are named and hashed above; no additional permanent test framework was introduced."
+  ]
+}

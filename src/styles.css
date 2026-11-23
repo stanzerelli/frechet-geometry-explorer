@@ -10,3 +10,8 @@
 .report-layout{grid-template-columns:190px minmax(0,1fr)}.report-content,.report-nav{min-width:0}.report-content{overflow-wrap:anywhere}.table-scroll{max-width:100%}.visuals>*{min-width:0}
 @media(max-width:1050px){.report-layout{grid-template-columns:140px minmax(0,1fr)}}
 @media(max-width:760px){.report-layout{grid-template-columns:minmax(0,1fr)}}
+
+.alignment-progress{display:flex;align-items:center;gap:10px;margin-top:12px;font:10px var(--mono);flex-wrap:wrap}.alignment-progress progress{accent-color:var(--green);width:180px;max-width:100%}.submission-download{font-size:10px}.file-label:focus-within{outline:3px solid #cd793f;outline-offset:4px}
+.inspector-body>*,.event-table-wrap{min-width:0;max-width:100%}
+@media(max-width:420px){.lab>.section-heading{flex-direction:column}.example-label{width:100%}.example-label select{width:100%;max-width:none}}
+.refinement-table thead th:nth-child(2){white-space:nowrap}
